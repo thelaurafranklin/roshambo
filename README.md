@@ -73,3 +73,18 @@ Else
   Call endGame function
 
 ### Create function to end game when 5 turns are completed (or user hits cancel/escape) and display final results
+Log "Game is over" to the console
+If there are scores
+  Log "Final Score" to the console
+  Log contents of rounds variable to console
+  If wins > losses
+    Log "You're the winner!!" to the console
+  If wins < losses
+    Log "Sorry, you lost..." to the console
+  If wins = losses
+    Log "You tied with the computer!!" to the console
+Prompt user to confirm if they want to play again
+If ok
+  Call startGame function
+If cancel
+  Log "Maybe next time" to console

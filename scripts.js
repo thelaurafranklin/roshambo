@@ -15,7 +15,7 @@ function test() {
 // Call startRound function
 function startGame() {
   Object.keys(rounds).forEach(key => { rounds[key] = 0 })
-  console.log('startRound')
+  startRound()
 }
 
 // ### Create function to start round
@@ -36,7 +36,7 @@ function startRound() {
     if (computerChoice && userChoice) { scoreRound(computerChoice, userChoice) }
     else { console.log("Error at startRound")}
   } else {
-    console.log("endGame")
+    endGame()
   }
 }
 
@@ -151,6 +151,54 @@ function endRound() {
     }
     startRound();
   } else {
-    console.log("endGame")
+    endGame()
   }
+}
+
+// ### Create function to end game when 5 turns are completed (or user hits cancel/escape) and display final results
+// Log "Game is over" to the console
+function endGame() {
+  console.log("Game is over")
+  let totalRounds = Object.values(rounds).reduce(
+    (previous, current) => previous + current  
+  )
+// If there are scores
+//   Log "Final Score" to the console
+//   Log contents of rounds variable to console
+  if (totalRounds > 0) {
+    console.log("Final Score:")
+    for (const [key, value] of Object.entries(rounds)) {
+      console.log(`${key}: ${value}`)
+    }
+  }
+
+//   If wins > losses
+//     Log "You're the winner!!" to the console
+//   If wins < losses
+//     Log "Sorry, you lost..." to the console
+//   If wins = losses
+//     Log "You tied with the computer!!" to the console
+  if (rounds.win > rounds.loss) {
+    console.log("You're the winner!!")
+  }
+  if (rounds.win < rounds.loss) {
+    console.log("Sorry, you lost...")
+  }
+  if (rounds.win === rounds.loss) {
+    console.log("You tied with the computer!!")
+  }
+
+// Prompt user to confirm if they want to play again
+// If ok
+//   Call startGame function
+// If cancel
+//   Log "Maybe next time" to console
+  setTimeout(() => {
+    let decision = confirm("Would you like to play again?")
+  if (decision) {
+    startGame()
+  } else {
+    console.log("Maybe next time")
+  }
+  }, 2000);
 }
