@@ -6,7 +6,7 @@ const rounds = {win: 2, loss: 2, tie: 0}
 
 // Ignore me
 function test() {
-  let response = getUserChoice();
+  const response = getUserChoice();
   console.log("Test response: ", response)
 }
 
@@ -27,12 +27,12 @@ function startGame() {
 // If values are 5
 //   Call endGame function
 function startRound() {
-  let totalRounds = Object.values(rounds).reduce(
+  const totalRounds = Object.values(rounds).reduce(
     (previous, current) => previous + current  
   )
   if (totalRounds < 5) {
-    let computerChoice = getComputerChoice()
-    let userChoice = getUserChoice()
+    const computerChoice = getComputerChoice()
+    const userChoice = getUserChoice()
     if (computerChoice && userChoice) { scoreRound(computerChoice, userChoice) }
     else { console.log("Error at startRound")}
   } else {
@@ -44,7 +44,7 @@ function startRound() {
 // Initialize a variable to hold a random number between 0 and 2
 // Return that number's position in the choices array
 function getComputerChoice() {
-  let num = Math.floor(Math.random() * 3)
+  const num = Math.floor(Math.random() * 3)
   return choices[num]
 }
 
@@ -58,10 +58,10 @@ function getComputerChoice() {
 //   If choice doesn't match
 //     Call function again
 function getUserChoice() {
-  let response = prompt("What do you choose? rock, paper, or scissors?")
+  const response = prompt("What do you choose? rock, paper, or scissors?")
   if (response === null) { console.log("endGame") }
   else {
-    let answer = response.toLowerCase();
+    const answer = response.toLowerCase();
     if (choices.includes(answer)) { return answer }
     else { return getUserChoice() }
   }
@@ -141,7 +141,7 @@ function scoreRound(computerChoice, userChoice) {
 // Else
 //   Call endGame function
 function endRound() {
-  let totalRounds = Object.values(rounds).reduce(
+  const totalRounds = Object.values(rounds).reduce(
     (previous, current) => previous + current  
   )
   if (totalRounds < 5) {
@@ -159,7 +159,7 @@ function endRound() {
 // Log "Game is over" to the console
 function endGame() {
   console.log("Game is over")
-  let totalRounds = Object.values(rounds).reduce(
+  const totalRounds = Object.values(rounds).reduce(
     (previous, current) => previous + current  
   )
 // If there are scores
@@ -194,7 +194,7 @@ function endGame() {
 // If cancel
 //   Log "Maybe next time" to console
   setTimeout(() => {
-    let decision = confirm("Would you like to play again?")
+    const decision = confirm("Would you like to play again?")
   if (decision) {
     startGame()
   } else {
