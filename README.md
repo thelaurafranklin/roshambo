@@ -1,2 +1,20 @@
 # roshambo
 Rock paper scissors game
+
+## Psuedocode
+
+### Initialize variables
+
+### Create function to start game
+
+### Create function to start round
+
+### Create function to select computer's choice
+
+### Create function to select user's choice
+
+### Create function to compare the two choices and determine win, lose, tie
+
+### Create function to keep score and start new round if <5 turns
+
+### Create function to end game when 5 turns are completed (or user hits cancel/escape) and display final results
