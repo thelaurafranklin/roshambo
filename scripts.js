@@ -129,7 +129,28 @@ function scoreRound(computerChoice, userChoice) {
     }
   }
 // Call endRound function
-  console.log("endRound")
+  endRound()
 }
 
-
+// ### Create function to keep score and start new round if <5 turns
+// Count values in rounds variable
+// If values are less than 5
+//   Log "Results after x rounds:" to the console
+//   Log contents of rounds variable to console
+//   Call startRound function
+// Else
+//   Call endGame function
+function endRound() {
+  let totalRounds = Object.values(rounds).reduce(
+    (previous, current) => previous + current  
+  )
+  if (totalRounds < 5) {
+    console.log(`Results after ${totalRounds} rounds:`)
+    for (const [key, value] of Object.entries(rounds)) {
+      console.log(`${key}: ${value}`)
+    }
+    startRound();
+  } else {
+    console.log("endGame")
+  }
+}

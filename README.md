@@ -64,5 +64,12 @@ Else if userChoice is "paper"
 Call endRound function
 
 ### Create function to keep score and start new round if <5 turns
+Count values in rounds variable
+If values are less than 5
+  Log "Results after x rounds:" to the console
+  Log contents of rounds variable to console
+  Call startRound function
+Else
+  Call endGame function
 
 ### Create function to end game when 5 turns are completed (or user hits cancel/escape) and display final results
