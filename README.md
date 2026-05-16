@@ -4,6 +4,9 @@ Rock paper scissors game
 ## Psuedocode
 
 ### Initialize variables
+Initialize variables to:
+  Hold choices
+  Hold rounds
 
 ### Create function to start game
 
