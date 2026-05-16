@@ -1,5 +1,5 @@
-const choices = ["rock", "paper", "scissors"]
-const rounds = {win: 2, loss: 2, tie: 0}
+const choices = [ "rock", "paper", "scissors" ]
+const rounds = { win: 2, loss: 2, tie: 0 }
 
 // Ignore me
 function test() {
@@ -9,7 +9,9 @@ function test() {
 
 // ### Create function to start game
 function startGame() {
-  Object.keys(rounds).forEach(key => { rounds[key] = 0 })
+  Object.keys(rounds).forEach(key => {
+    rounds[key] = 0
+  })
   startRound()
 }
 
@@ -21,8 +23,12 @@ function startRound() {
   if (totalRounds < 5) {
     const computerChoice = getComputerChoice()
     const userChoice = getUserChoice()
-    if (computerChoice && userChoice) {scoreRound(computerChoice, userChoice) }
-    else { console.log("Error at startRound")}
+    if (computerChoice && userChoice) {
+      scoreRound(computerChoice, userChoice)
+    }
+    else {
+      console.log("Error at startRound")
+    }
   } else {
     endGame()
   }
@@ -37,11 +43,15 @@ function getComputerChoice() {
 // ### Create function to select user's choice
 function getUserChoice() {
   const response = prompt("What do you choose? rock, paper, or scissors?")
-  if (response === null) { console.log("endGame") }
-  else {
+  if (response === null) {
+    endGame()
+  } else {
     const answer = response.toLowerCase();
-    if (choices.includes(answer)) { return answer }
-    else { return getUserChoice() }
+    if (choices.includes(answer)) {
+      return answer
+    } else {
+      return getUserChoice()
+    }
   }
 }
 
@@ -91,7 +101,7 @@ function endRound() {
   )
   if (totalRounds < 5) {
     console.log(`Results after ${totalRounds} rounds:`)
-    for (const [key, value] of Object.entries(rounds)) {
+    for (let [key, value] of Object.entries(rounds)) {
       console.log(`${key}: ${value}`)
     }
     startRound();
