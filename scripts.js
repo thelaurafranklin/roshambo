@@ -4,6 +4,12 @@ const choices = ["rock", "paper", "scissors"]
 //   Hold rounds
 const rounds = {win: 0, loss: 0, tie: 0}
 
+// Ignore me
+function test() {
+  let response = getUserChoice();
+  console.log("Test response: ", response)
+}
+
 // ### Create function to select computer's choice
 // Initialize a variable to hold a random number between 0 and 2
 // Return that number's position in the choices array
@@ -31,7 +37,73 @@ function getUserChoice() {
   }
 }
 
-function test() {
-  let response = getUserChoice();
-  console.log("Test response: ", response)
+// ### Create function to compare the two choices and determine win, lose, tie
+// Initialize variable to hold results of calling getComputerChoice
+// Initialize variable to hold results of calling getUserChoice
+function scoreRound() {
+  let computerChoice = getComputerChoice()
+  let userChoice = getUserChoice()
+
+// If choices match
+//   Log tie to console
+//   Update rounds variable tie
+  if (computerChoice === userChoice) {
+    console.log("It's a tie!!")
+    rounds.tie++
+  }
+// Else if userChoice is "rock"
+//   If computerChoice is "scissors"
+//     Log win to console
+//     Update rounds variable win
+//   If computerChoice is "paper"
+//     Log lose to console
+//     Update rounds variable loss
+  else if (userChoice === "rock") {
+    if (computerChoice === "scissors") {
+      console.log("You won!!")
+      rounds.win++
+    }
+    if (computerChoice === "paper") {
+      console.log("You lose!!")
+      rounds.loss++
+    }
+  }
+// Else if userChoice is "scissors"
+//   If computerChoice is "paper"
+//     Log win to console
+//     Update rounds variable win
+//   If computerChoice is "rock"
+//     Log lose to console
+//     Update rounds variable loss
+  else if (userChoice === "scissors") {
+    if (computerChoice === "paper") {
+      console.log("You won!!")
+      rounds.win++
+    }
+    if (computerChoice === "rock") {
+      console.log("You lose!!")
+      rounds.loss++
+    }
+  }
+// Else if userChoice is "paper"
+//   If computerChoice is "rock"
+//     Log win to console
+//     Update rounds variable win
+//   If computerChoice is "scissors"
+//     Log lose to console
+//     Update rounds variable loss
+  else if (userChoice === "paper") {
+    if (computerChoice === "rock") {
+      console.log("You won!!")
+      rounds.win++
+    }
+    if (computerChoice === "scissors") {
+      console.log("You lose!!")
+      rounds.loss++
+    }
+  }
+// Call endRound function
+  console.log("endRound")
 }
+
+

@@ -27,6 +27,33 @@ Else validate user choice
     Call function again
 
 ### Create function to compare the two choices and determine win, lose, tie
+Initialize variable to hold results of calling getComputerChoice
+Initialize variable to hold results of calling getUserChoice
+If choices match
+  Log tie to console
+  Update rounds variable tie
+Else if userChoice is "rock"
+  If computerChoice is "scissors"
+    Log win to console
+    Update rounds variable win
+  If computerChoice is "paper"
+    Log lose to console
+    Update rounds variable loss
+Else if userChoice is "scissors"
+  If computerChoice is "paper"
+    Log win to console
+    Update rounds variable win
+  If computerChoice is "rock"
+    Log lose to console
+    Update rounds variable loss
+Else if userChoice is "paper"
+  If computerChoice is "rock"
+    Log win to console
+    Update rounds variable win
+  If computerChoice is "scissors"
+    Log lose to console
+    Update rounds variable loss
+Call endRound function
 
 ### Create function to keep score and start new round if <5 turns
 
