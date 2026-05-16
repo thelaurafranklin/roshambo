@@ -1,5 +1,6 @@
 const choices = [ "rock", "paper", "scissors" ]
-const rounds = { win: 2, loss: 2, tie: 0 }
+const rounds = { win: 0, loss: 0, tie: 0 }
+let totalRounds = 0
 
 // Ignore me
 function test() {
@@ -12,15 +13,15 @@ function startGame() {
   Object.keys(rounds).forEach(key => {
     rounds[key] = 0
   })
+  totalRounds = 0
   startRound()
 }
 
 // ### Create function to start round
 function startRound() {
-  const totalRounds = Object.values(rounds).reduce(
-    (previous, current) => previous + current  
-  )
+  
   if (totalRounds < 5) {
+    totalRounds++
     const computerChoice = getComputerChoice()
     const userChoice = getUserChoice()
     if (computerChoice && userChoice) {
@@ -96,9 +97,6 @@ function scoreRound(computerChoice, userChoice) {
 
 // ### Create function to keep score and start new round if <5 turns
 function endRound() {
-  const totalRounds = Object.values(rounds).reduce(
-    (previous, current) => previous + current  
-  )
   if (totalRounds < 5) {
     console.log(`Results after ${totalRounds} rounds:`)
     for (let [key, value] of Object.entries(rounds)) {
@@ -113,9 +111,6 @@ function endRound() {
 // ### Create function to end game when 5 turns are completed (or user hits cancel/escape) and display final results
 function endGame() {
   console.log("Game is over")
-  const totalRounds = Object.values(rounds).reduce(
-    (previous, current) => previous + current  
-  )
   if (totalRounds > 0) {
     console.log("Final Score:")
     for (const [key, value] of Object.entries(rounds)) {
