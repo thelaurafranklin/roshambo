@@ -2,7 +2,7 @@
 //   Hold choices
 const choices = ["rock", "paper", "scissors"]
 //   Hold rounds
-const rounds = {win: 0, loss: 0, tie: 0}
+const rounds = {win: 2, loss: 2, tie: 0}
 
 // Ignore me
 function test() {
@@ -16,6 +16,28 @@ function test() {
 function startGame() {
   Object.keys(rounds).forEach(key => { rounds[key] = 0 })
   console.log('startRound')
+}
+
+// ### Create function to start round
+// Count values in rounds variable
+// If values are less than 5
+//   Initialize variable to hold results of calling getComputerChoice
+//   Initialize variable to hold results of calling getUserChoice
+//   Call scoreRound function with variables as parameters
+// If values are 5
+//   Call endGame function
+function startRound() {
+  let totalRounds = Object.values(rounds).reduce(
+    (previous, current) => previous + current  
+  )
+  if (totalRounds < 5) {
+    let computerChoice = getComputerChoice()
+    let userChoice = getUserChoice()
+    if (computerChoice && userChoice) { scoreRound(computerChoice, userChoice) }
+    else { console.log("Error at startRound")}
+  } else {
+    console.log("endGame")
+  }
 }
 
 // ### Create function to select computer's choice
@@ -46,12 +68,8 @@ function getUserChoice() {
 }
 
 // ### Create function to compare the two choices and determine win, lose, tie
-// Initialize variable to hold results of calling getComputerChoice
-// Initialize variable to hold results of calling getUserChoice
-function scoreRound() {
-  let computerChoice = getComputerChoice()
-  let userChoice = getUserChoice()
-
+// Using function parameters, compare computerChoice and userChoice variables
+function scoreRound(computerChoice, userChoice) {
 // If choices match
 //   Log tie to console
 //   Update rounds variable tie

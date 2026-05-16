@@ -13,6 +13,13 @@ Set rounds back to zero
 Call startRound function
 
 ### Create function to start round
+Count values in rounds variable
+If values are less than 5
+  Initialize variable to hold results of calling getComputerChoice
+  Initialize variable to hold results of calling getUserChoice
+  Call scoreRound function with variables as parameters
+If values are 5
+  Call endGame function
 
 ### Create function to select computer's choice
 Initialize a variable to hold a random number between 0 and 2
@@ -29,8 +36,7 @@ Else validate user choice
     Call function again
 
 ### Create function to compare the two choices and determine win, lose, tie
-Initialize variable to hold results of calling getComputerChoice
-Initialize variable to hold results of calling getUserChoice
+Using function parameters, compare computerChoice and userChoice variables
 If choices match
   Log tie to console
   Update rounds variable tie
