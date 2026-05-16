@@ -10,6 +10,14 @@ function test() {
   console.log("Test response: ", response)
 }
 
+// ### Create function to start game
+// Set rounds back to zero
+// Call startRound function
+function startGame() {
+  Object.keys(rounds).forEach(key => { rounds[key] = 0 })
+  console.log('startRound')
+}
+
 // ### Create function to select computer's choice
 // Initialize a variable to hold a random number between 0 and 2
 // Return that number's position in the choices array

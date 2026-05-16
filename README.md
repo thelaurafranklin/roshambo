@@ -9,6 +9,8 @@ Initialize variables to:
   Hold rounds
 
 ### Create function to start game
+Set rounds back to zero
+Call startRound function
 
 ### Create function to start round
 
