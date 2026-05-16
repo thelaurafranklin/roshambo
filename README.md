@@ -13,6 +13,8 @@ Initialize variables to:
 ### Create function to start round
 
 ### Create function to select computer's choice
+Initialize a variable to hold a random number between 0 and 2
+Return that number's position in the choices array
 
 ### Create function to select user's choice
 
