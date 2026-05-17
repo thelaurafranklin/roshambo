@@ -1,12 +1,8 @@
 const choices = [ "rock", "paper", "scissors" ]
-const rounds = { win: 0, loss: 0, tie: 0 }
+const rounds = { Win: 0, Loss: 0, Tie: 0 }
 let totalRounds = 0
 
-// Ignore me
-function test() {
-  const response = getUserChoice();
-  console.log("Test response: ", response)
-}
+startGame()
 
 // ### Create function to start game
 function startGame() {
@@ -20,24 +16,18 @@ function startGame() {
 
 // ### Create function to start round
 function startRound() {
-  // console.log(`startRound called with ${totalRounds} rounds completed`)
-  if (totalRounds < 3) {
-    // console.log(`startRound rounds < 5 (${totalRounds}) pre-timeout`)
+  if (totalRounds < 5) {
+    console.log(`Starting round ${totalRounds + 1}!`)
     setTimeout(() => {
-      totalRounds++
-      console.log(`Starting round ${totalRounds}!`)
       const computerChoice = getComputerChoice()
       const userChoice = getUserChoice()
       if (!userChoice) {
-        // console.log("startRound no userChoice: ", totalRounds)
         return
       } else {
-        // console.log("startRound calling scoreRound: ", totalRounds)
         scoreRound(computerChoice, userChoice)
       }
     }, 2000)
   } else {
-    // console.log("startRound: ending game. reached round: ", totalRounds)
     endGame()
   }
 }
@@ -50,17 +40,14 @@ function getComputerChoice() {
 
 // ### Create function to select user's choice
 function getUserChoice() {
-  // console.log("getUserChoice called: ", totalRounds)
   const response = prompt("What do you choose? rock, paper, or scissors?")
   if (response === null) {
-    // console.log(`getUserChoice ending game with ${totalRounds} rounds completed`)
     endGame()
   } else {
     const answer = response.toLowerCase();
     if (choices.includes(answer)) {
       return answer
     } else {
-      // console.log("getUserChoice calling itself: ", totalRounds)
       return getUserChoice()
     }
   }
@@ -68,63 +55,60 @@ function getUserChoice() {
 
 // ### Create function to compare the two choices and determine win, lose, tie
 function scoreRound(computerChoice, userChoice) {
-  // console.log("scoreRound called: ", totalRounds)
-  console.log(`Results of round ${totalRounds}`)
+  totalRounds++
   if (computerChoice === userChoice) {
-    console.log("It's a tie!!")
-    rounds.tie++
+    console.log(`Results of round ${totalRounds}: IT'S A TIE!!`)
+    rounds.Tie++
   }
   else if (userChoice === "rock") {
     if (computerChoice === "scissors") {
-      console.log("You win!!")
-      rounds.win++
+      console.log(`Results of round ${totalRounds}: YOU WIN!!`)
+      rounds.Win++
     }
     if (computerChoice === "paper") {
-      console.log("You lose!!")
-      rounds.loss++
+      console.log(`Results of round ${totalRounds}: YOU LOSE!!`)
+      rounds.Loss++
     }
   }
   else if (userChoice === "scissors") {
     if (computerChoice === "paper") {
-      console.log("You win!!")
-      rounds.win++
+      console.log(`Results of round ${totalRounds}: YOU WIN!!`)
+      rounds.Win++
     }
     if (computerChoice === "rock") {
-      console.log("You lose!!")
-      rounds.loss++
+      console.log(`Results of round ${totalRounds}: YOU LOSE!!`)
+      rounds.Loss++
     }
   }
   else if (userChoice === "paper") {
     if (computerChoice === "rock") {
-      console.log("You win!!")
-      rounds.win++
+      console.log(`Results of round ${totalRounds}: YOU WIN!!`)
+      rounds.Win++
     }
     if (computerChoice === "scissors") {
-      console.log("You lose!!")
-      rounds.loss++
+      console.log(`Results of round ${totalRounds}: YOU LOSE!!`)
+      rounds.Loss++
     }
   }
-  // console.log("scoreRound calling endRound: ", totalRounds)
   endRound()
 }
 
 // ### Create function to keep score and start new round if <5 turns
 function endRound() {
-  // console.log(`endRound called with ${totalRounds} rounds completed`)
-  if (totalRounds < 3) {
+  if (totalRounds < 5) {
     if (totalRounds === 1) {
       console.log(`Results after ${totalRounds} round:`)
     } else {
       console.log(`Results after ${totalRounds} rounds:`)
-    }  
-    for (let [key, value] of Object.entries(rounds)) {
-      console.log(`${key}: ${value}`)
     }
-    // console.log(`endRound calling startRound with ${totalRounds} rounds completed`)
+    let results = ``
+    for (let [key, value] of Object.entries(rounds)) {
+      results+= `${key}: ${value}, `
+    }
+    console.log(results)
     startRound();
   } else {
     setTimeout(() => {
-      // console.log(`endRound calling endGame with ${totalRounds} rounds completed`)
       endGame()
     }, 1000);
   }
@@ -132,29 +116,30 @@ function endRound() {
 
 // ### Create function to end game when 5 turns are completed (or user hits cancel/escape) and display final results
 function endGame() {
-  // console.log(`endGame called with ${totalRounds} rounds complete`)
   console.log("Game is over")
   if (totalRounds > 0) {
     console.log("Final Score:")
+    let results = ``
     for (const [key, value] of Object.entries(rounds)) {
-      console.log(`${key}: ${value}`)
+      results+= `${key}: ${value}, `
+    }
+    console.log(results)
+    if (rounds.Win > rounds.Loss) {
+    console.log("YOU'RE THE WINNER!!")
+    }
+    if (rounds.Win < rounds.Loss) {
+      console.log("SORRY, YOU LOST THE GAME...")
+    }
+    if (rounds.Win === rounds.Loss) {
+      console.log("YOU TIED WITH THE COMPUTER!!")
     }
   }
-  if (rounds.win > rounds.loss) {
-    console.log("You're the winner!!")
+  setTimeout(() => {
+    const decision = confirm("Would you like to play again?")
+  if (decision) {
+    startGame()
+  } else {
+    console.log("Maybe next time")
   }
-  if (rounds.win < rounds.loss) {
-    console.log("Sorry, you lost...")
-  }
-  if (rounds.win === rounds.loss) {
-    console.log("You tied with the computer!!")
-  }
-  // setTimeout(() => {
-  //   const decision = confirm("Would you like to play again?")
-  // if (decision) {
-  //   startGame()
-  // } else {
-  //   console.log("Maybe next time")
-  // }
-  // }, 2000);
+  }, 2000);
 }
