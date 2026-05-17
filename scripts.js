@@ -19,16 +19,17 @@ function startGame() {
 
 // ### Create function to start round
 function startRound() {
-  
   if (totalRounds < 5) {
-    totalRounds++
-    const computerChoice = getComputerChoice()
-    const userChoice = getUserChoice()
+    setTimeout(() => {
+      totalRounds++
+      console.log(`Starting round ${totalRounds}!`)
+      const computerChoice = getComputerChoice()
+      const userChoice = getUserChoice()
+    }, 2000)
     if (computerChoice && userChoice) {
       scoreRound(computerChoice, userChoice)
-    }
-    else {
-      console.log("Error at startRound")
+    } else {
+      endGame()
     }
   } else {
     endGame()
@@ -58,13 +59,14 @@ function getUserChoice() {
 
 // ### Create function to compare the two choices and determine win, lose, tie
 function scoreRound(computerChoice, userChoice) {
+  console.log(`Results of round ${totalRounds}`)
   if (computerChoice === userChoice) {
     console.log("It's a tie!!")
     rounds.tie++
   }
   else if (userChoice === "rock") {
     if (computerChoice === "scissors") {
-      console.log("You won!!")
+      console.log("You win!!")
       rounds.win++
     }
     if (computerChoice === "paper") {
@@ -74,7 +76,7 @@ function scoreRound(computerChoice, userChoice) {
   }
   else if (userChoice === "scissors") {
     if (computerChoice === "paper") {
-      console.log("You won!!")
+      console.log("You win!!")
       rounds.win++
     }
     if (computerChoice === "rock") {
@@ -84,7 +86,7 @@ function scoreRound(computerChoice, userChoice) {
   }
   else if (userChoice === "paper") {
     if (computerChoice === "rock") {
-      console.log("You won!!")
+      console.log("You win!!")
       rounds.win++
     }
     if (computerChoice === "scissors") {
@@ -98,13 +100,19 @@ function scoreRound(computerChoice, userChoice) {
 // ### Create function to keep score and start new round if <5 turns
 function endRound() {
   if (totalRounds < 5) {
-    console.log(`Results after ${totalRounds} rounds:`)
+    if (totalRounds === 1) {
+      console.log(`Results after ${totalRounds} round:`)
+    } else {
+      console.log(`Results after ${totalRounds} rounds:`)
+    }  
     for (let [key, value] of Object.entries(rounds)) {
       console.log(`${key}: ${value}`)
     }
     startRound();
   } else {
-    endGame()
+    setTimeout(() => {
+      endGame()
+    }, 1000);
   }
 }
 
